@@ -1,7 +1,7 @@
 {
-  "name": "TimApp - Attendance Tracker",
-  "short_name": "TimApp",
-  "description": "Corporate attendance tracking application",
+  "name": "Tito's Courts - Court & Event Management",
+  "short_name": "Tito's",
+  "description": "Tito's Courts — event and court management application",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

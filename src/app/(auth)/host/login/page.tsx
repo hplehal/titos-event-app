@@ -1,9 +1,10 @@
-import { ScanLine } from "lucide-react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { signHostToken } from "@/lib/host-auth";
+import { TitosLogo } from "@/components/brand/TitosLogo";
+import { siteConfig } from "@/lib/site-config";
 
 async function loginAction(formData: FormData) {
   "use server";
@@ -46,11 +47,11 @@ export default function HostLoginPage({ searchParams }: { searchParams: Promise<
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <ScanLine size={28} className="text-white" strokeWidth={2} />
+          <div className="flex justify-center mb-4">
+            <TitosLogo size={64} />
           </div>
-          <h1 className="text-2xl font-bold text-white">TimApp</h1>
-          <p className="text-slate-400 text-sm mt-1">Host Portal</p>
+          <h1 className="text-2xl font-bold text-white">{siteConfig.name}</h1>
+          <p className="text-slate-400 text-sm mt-1">{siteConfig.hostPortalName}</p>
         </div>
 
         <div className="bg-white rounded-2xl p-6 shadow-2xl">

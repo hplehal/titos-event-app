@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, CalendarDays, ScanLine, BarChart3, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { TitosLogo } from "@/components/brand/TitosLogo";
+import { siteConfig } from "@/lib/site-config";
 
 const NAV_ITEMS = [
   { href: "/host/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -26,12 +28,10 @@ export function HostSidebar({ hostName, hostEmail }: HostSidebarProps) {
       <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-64 bg-slate-900 text-white flex-col z-40">
         <div className="px-6 py-5 border-b border-slate-700">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
-              <ScanLine size={18} strokeWidth={2} />
-            </div>
+            <TitosLogo size={32} />
             <div>
-              <p className="font-bold text-white text-sm">TimApp</p>
-              <p className="text-slate-400 text-xs">Host Portal</p>
+              <p className="font-bold text-white text-sm">{siteConfig.name}</p>
+              <p className="text-slate-400 text-xs">{siteConfig.hostPortalName}</p>
             </div>
           </div>
         </div>
@@ -66,10 +66,8 @@ export function HostSidebar({ hostName, hostEmail }: HostSidebarProps) {
       {/* Mobile top bar */}
       <header className="md:hidden fixed top-0 left-0 right-0 h-14 bg-slate-900 text-white flex items-center justify-between px-4 z-40">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 bg-blue-500 rounded-lg flex items-center justify-center">
-            <ScanLine size={15} strokeWidth={2} />
-          </div>
-          <span className="font-bold text-sm">TimApp Host</span>
+          <TitosLogo size={28} />
+          <span className="font-bold text-sm">{siteConfig.shortName} Host</span>
         </div>
         <a href="/host/logout" className="text-slate-400 hover:text-white p-1">
           <LogOut size={18} />
